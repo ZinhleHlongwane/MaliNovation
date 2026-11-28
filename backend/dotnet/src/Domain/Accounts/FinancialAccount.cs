@@ -17,7 +17,7 @@ public sealed class FinancialAccount
         string name,
         AccountType type,
         CurrencyCode currency = CurrencyCode.ZAR,
-        DateTimeOffset? createdAt = null)
+        DateTimeOffset createdAt = default)
     {
         if (id == Guid.Empty)
             throw new ArgumentException(
@@ -42,6 +42,8 @@ public sealed class FinancialAccount
         Name = name.Trim();
         Type = type;
         Currency = currency;
-        CreatedAt = createdAt ?? DateTimeOffset.UtcNow;
+        CreatedAt = createdAt == default
+            ? DateTimeOffset.UtcNow
+            : createdAt;
     }
 }
